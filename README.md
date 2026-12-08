@@ -275,10 +275,10 @@ the API succeeded and arrived normally).
 There's a local script, `scripts/send_beemail.py`, invoked via two
 `make` targets. **It's intentionally not part of this repo** — it's
 gitignored, since it's tied to this specific Mailchimp account (audience
-ID, from-address) rather than being general site tooling. It only
-exists on this machine; back it up somewhere yourself (e.g. a private
-repo or your own cloud storage) since losing it means rewriting it from
-this description.
+ID, from-address) rather than being general site tooling. Since it
+isn't in version control, keep a backup somewhere private (e.g. a
+private repo or cloud storage); losing it means rewriting it from this
+description.
 
 What it does: pulls the post's actual rendered content straight from the
 live `feed.xml` (so the email always matches what's really published,
@@ -295,9 +295,9 @@ as the inbox preview text — and sends it immediately.
    ```
    make send-test POST=_posts/2026-11-02-fall-inspection.md
    ```
-   This creates a draft campaign and emails only you
-   (`marshall.levin@gmail.com` by default; override with
-   `--test-email` if calling the script directly). Check formatting,
+   This creates a draft campaign and emails only the script's
+   configured test address (override with `--test-email` if calling
+   the script directly). Check formatting,
    images, and every link before going further. The draft campaign is
    left in Mailchimp for you to review or delete — it doesn't count
    against the duplicate-send check below (only `sent`/`sending`
@@ -311,9 +311,9 @@ as the inbox preview text — and sends it immediately.
    that exact title (`Beemail: <post title>`) was already sent — cheap
    protection against accidentally double-emailing the same post.
 
-The API key path defaults to `~/docs/hive490_mailchimp.txt` (outside
-the repo); override with the `MAILCHIMP_API_KEY_FILE` environment
-variable if it ever moves.
+The script reads the Mailchimp API key from a local file outside the
+repo; point the `MAILCHIMP_API_KEY_FILE` environment variable at it if
+it ever moves.
 
 ## Debugging phone-only rendering bugs
 
@@ -336,7 +336,7 @@ DevTools Protocol directly instead of guessing from screenshots:
    tap Build number 7 times), then enable USB debugging (Settings →
    Developer options), connect via USB, and approve the "Allow USB
    debugging" prompt.
-2. On the Mac: `adb devices -l` to confirm it shows `device` (not
+2. On the computer: `adb devices -l` to confirm it shows `device` (not
    `unauthorized`), then `adb forward tcp:9222
    localabstract:chrome_devtools_remote`.
 3. `curl http://localhost:9222/json` lists every open tab on the
